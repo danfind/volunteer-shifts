@@ -1,0 +1,9 @@
+Проверка S02: Result(code='CONFLICT', shift_ids=(), conflict_id='S01', gap_minutes=-60)
+Запись S02: Result(code='CONFLICT', shift_ids=(), conflict_id='S01', gap_minutes=-60)
+Мои смены: S01
+Проверка S03: Result(code='CONFLICT', shift_ids=(), conflict_id='S01', gap_minutes=0)
+Запись S03: Result(code='CONFLICT', shift_ids=(), conflict_id='S01', gap_minutes=0)
+Мои смены: S01
+Проверка S06: Result(code='OK', shift_ids=(), conflict_id='', gap_minutes=0)
+Запись S06: Result(code='OK', shift_ids=('S06',), conflict_id='', gap_minutes=0)
+Мои смены: S01, S06
