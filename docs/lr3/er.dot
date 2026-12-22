@@ -1,13 +1,13 @@
 digraph er {
   graph [rankdir=TB, bgcolor=white, dpi=180, nodesep=.55, ranksep=.55, pad=.18]
   node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#404040", style=filled, fillcolor="#F5F5F5", margin=".18,.10"]
-  edge [fontname="DejaVu Sans", fontsize=10, color="#404040", dir=none, labeldistance=1.5]
+  edge [fontname="DejaVu Sans", fontsize=10, color="#404040", dir=none, labeldistance=2.1, labelangle=42]
   role [label="{Role (роль)|PK role_id : str\lname : str\l}"]
   profile [label="{Profile (профиль)|PK profile_id : str\lFK role_id : str\l}"]
   shift [label="{Shift (смена)|PK shift_id : str\ltitle : str\lstart : datetime\lend : datetime\l}"]
   booking [label="{Booking (запись)|PK/FK profile_id : str\lPK/FK shift_id : str\l}"]
   {rank=same; profile; shift}
   role -> profile [taillabel="1", headlabel="0..*"]
-  profile -> booking [taillabel="1", headlabel="0..*", label="  волонтёр"]
+  profile -> booking [taillabel="1", headlabel="0..*", label=""]
   shift -> booking [taillabel="1", headlabel="0..*"]
 }

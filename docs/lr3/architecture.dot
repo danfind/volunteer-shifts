@@ -3,19 +3,13 @@ digraph components {
   node [shape=component, style=filled, fillcolor="#F5F5F5", color="#3F3F3F", fontname="DejaVu Sans", fontsize=11, margin=".18,.11"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#404040", style=dashed, arrowhead=vee];
   app [label="Консольный UI\napp.py"];
-  legacy [label="Адаптер ЛР2\nregister.py"];
   service [label="API и прикладная логика\nservice.py"];
   store [label="Хранение\nrepository.py"];
   conflict [label="Проверка пересечений\nconflicts.py"];
   model [label="Модель данных и результат\nmodels.py"];
-  {rank=same; app; legacy}
   {rank=same; store; conflict}
   app -> service [label="запрос / ответ"];
   app -> store [label="создание"];
-  legacy -> service [label="совместимость"];
-  legacy -> store;
-  legacy -> conflict;
-  legacy -> model;
   service -> store [label="чтение / запись"];
   service -> conflict [label="интервалы"];
   service -> model [label="Result"];
