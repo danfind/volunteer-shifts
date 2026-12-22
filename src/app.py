@@ -29,7 +29,7 @@ def book(volunteer, bookings):
         "OK": "Вы записаны.",
         "INVALID": "Неверные данные.",
         "DUPLICATE": "Вы уже записаны на эту смену.",
-        "CONFLICT": "Смены пересекаются.",
+        "CONFLICT": "Смены пересекаются или перерыв менее 15 минут.",
     }
     print(messages[result])
 

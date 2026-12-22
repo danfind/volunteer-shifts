@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 
 VOLUNTEERS = {"V01", "V02"}
+GAP = timedelta(minutes=15)
 
 
 def interval(start, end):
@@ -40,7 +41,7 @@ def register(volunteer_id, shift_id, bookings, shifts=SHIFTS):
         if v != volunteer_id:
             continue
         _, old_start, old_end = shifts[old_id]
-        if start < old_end and old_start < end:
+        if start < old_end + GAP and old_start < end + GAP:
             return "CONFLICT"
     bookings.add((volunteer_id, shift_id))
     return "OK"
