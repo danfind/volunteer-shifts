@@ -1,4 +1,4 @@
-from register import catalog_by_date, card, register
+from register import catalog_by_date, card, register, find_conflict
 
 
 def book(volunteer, bookings):
@@ -29,9 +29,16 @@ def book(volunteer, bookings):
         "OK": "Вы записаны.",
         "INVALID": "Неверные данные.",
         "DUPLICATE": "Вы уже записаны на эту смену.",
-        "CONFLICT": "Смены пересекаются или перерыв менее 15 минут.",
     }
-    print(messages[result])
+    if result == "CONFLICT":
+        old_id, pause = find_conflict(volunteer, shift_id, bookings)
+        minutes = int(pause.total_seconds() // 60)
+        if minutes < 0:
+            print(f"Пересечение со сменой {old_id}.")
+        else:
+            print(f"Перерыв с {old_id}: {minutes} мин. Нужно не менее 15 мин.")
+    else:
+        print(messages[result])
 
 
 def main():

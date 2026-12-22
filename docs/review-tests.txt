@@ -1,0 +1,9 @@
+До исправления:
+FAIL: test_17_menu_conflict (test_register.RegistrationTest.test_17_menu_conflict)
+FAIL: test_18_multiple_actions (test_register.RegistrationTest.test_18_multiple_actions)
+Ran 18 tests in 0.063s
+FAILED (failures=2)
+
+После исправления:
+Ran 18 tests in 0.072s
+OK

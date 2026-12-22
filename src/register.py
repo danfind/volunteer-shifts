@@ -31,17 +31,24 @@ def card(shift_id):
     return f"{shift_id} | {title} | {start:%d.%m %H:%M} – {end:%d.%m %H:%M}"
 
 
+def find_conflict(volunteer_id, shift_id, bookings, shifts=SHIFTS):
+    _, start, end = shifts[shift_id]
+    for v, old_id in sorted(bookings):
+        if v != volunteer_id:
+            continue
+        _, old_start, old_end = shifts[old_id]
+        if start < old_end + GAP and old_start < end + GAP:
+            pause = max(start - old_end, old_start - end)
+            return old_id, pause
+    return None
+
+
 def register(volunteer_id, shift_id, bookings, shifts=SHIFTS):
     if volunteer_id not in VOLUNTEERS or shift_id not in shifts:
         return "INVALID"
     if (volunteer_id, shift_id) in bookings:
         return "DUPLICATE"
-    _, start, end = shifts[shift_id]
-    for v, old_id in bookings:
-        if v != volunteer_id:
-            continue
-        _, old_start, old_end = shifts[old_id]
-        if start < old_end + GAP and old_start < end + GAP:
-            return "CONFLICT"
+    if find_conflict(volunteer_id, shift_id, bookings, shifts):
+        return "CONFLICT"
     bookings.add((volunteer_id, shift_id))
     return "OK"

@@ -87,8 +87,19 @@ class RegistrationTest(unittest.TestCase):
 
     def test_17_menu_conflict(self):
         output = self.run_app("1\n15.01.2027\nS03\nд\n2\n0\n")
-        self.assertIn("перерыв менее 15 минут", output)
+        self.assertIn("Перерыв с S01: 0 мин. Нужно не менее 15 мин.", output)
         self.assertIn("Всего: 1", output)
+
+    def test_18_multiple_actions(self):
+        output = self.run_app(
+            "1\n15.01.2027\nS06\nд\n"
+            "1\n15.01.2027\nS06\nд\n"
+            "1\n15.01.2027\nS02\nд\n"
+            "2\n0\n"
+        )
+        self.assertIn("Вы уже записаны на эту смену.", output)
+        self.assertIn("Пересечение со сменой S01.", output)
+        self.assertIn("Всего: 2", output)
 
 
 if __name__ == "__main__":
